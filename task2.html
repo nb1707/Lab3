@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Task2 -->
+    <form onsubmit="doCalculate(); return false;">     
+    <label for="height">enter height</label><br>
+    <input type="number" id="height" required><br><br>
+    
+    <label for="width">enter width</label><br>
+    <input type="number" id="width" required><br><br>   
+    <button type="submit">Calculate Perimeter</button>
+    </form>
+
+<p id="periCalc"></p>
+
+<script>
+    function calcRectPeri(aWidth, aHeight) {
+        let perimeter = (aWidth + aHeight) * 2;
+        return perimeter;
+    }
+
+    function doCalculate() {
+        let newWidth = Number(document.getElementById("width").value);
+        let newHeight = Number(document.getElementById("height").value);
+        let newPerimeter = calcRectPeri(newWidth, newHeight);
+        document.getElementById("periCalc").innerHTML +=
+            "the perimeter of the rectangle (" + newWidth + " + " + newHeight + ") x 2 = " + newPerimeter + "<br>";
+    }
+</script>
+</body>
+</html>

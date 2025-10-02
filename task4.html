@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="doCalc(); return false;">
+        <label for="height">enter your height (cm)</label><br>
+        <input type="number" id="height" required><br><br>
+        <label for="weight">enter your weight (kg)</label><br>
+        <input type="number" id="weight" required><br><br>
+        
+        <button type="submit">Calculate BMI</button>
+    </form>
+    <p id="calcBMI"></p>
+    <script>
+        function calcBMI(heightCm, weightKg) {
+            let heightM = heightCm / 100; 
+            return weightKg / (heightM * heightM);
+        }
+
+        function doCalc() {
+            let height = Number(document.getElementById("height").value);
+            let weight = Number(document.getElementById("weight").value);
+            let bmi = calcBMI(height, weight).toFixed(2); 
+            document.getElementById("calcBMI").innerHTML = "Your BMI is " + bmi;
+        }
+    </script>
+</body>
+</html>

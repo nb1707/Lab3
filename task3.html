@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="doCalc(); return false;">
+        <label for="height">enter a 1st number</label><br>
+        <input type="number" id="firstNumb" required><br><br>
+        <label for="width">enter a 2nd number</label><br>
+        <input type="number" id="secondNumb" required><br><br>
+        
+        <button type="submit">Calculate average</button>
+    </form>
+
+  <p id="calcAvg"></p>
+  <script>
+    function calcAverage(num1, num2) {
+        return (num1 + num2) / 2;
+    }
+
+    function doCalc() {
+        let first = Number(document.getElementById("firstNumb").value);
+        let second = Number(document.getElementById("secondNumb").value);
+        let avg = calcAverage(first, second);
+        document.getElementById("calcAvg").innerHTML =
+        "The average of " + first + " and " + second + " is " + avg;
+    }
+</script>
+</body>
+</html>

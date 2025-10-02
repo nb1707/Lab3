@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <script>
+        // alert("Hello, World!");
+        // console.log("Hello, World!");
+        // document.getElementById("text").innerHTML = "Hello, World!";
+        // var age = 29;
+        // console.log(age);
+        // var numberOne = 1;
+        // var numberTwo = 2.00;
+        // var numberThree="3";
+        // var numberFour ="4";
+        // console.log(numberOne + numberTwo);
+        // console.log(numberThree + numberFour);
+        // console.log(numberOne + numberThree);
+        // function sayHello() {
+        //     document.getElementById("text").innerHTML = "Hello";
+        // }
+        // sayHello();
+    </script> -->
+<!-- Task1 -->
+  <form onsubmit="doCalc(); return false;">
+    <label for="height">enter height</label><br>
+    <input type="number" id="height" required><br><br>
+    
+    <label for="width">enter width</label><br>
+    <input type="number" id="width" required><br><br>
+    
+    <button type="submit">Calculate area</button>
+  </form>
+
+  <p id="areaCalc"></p>
+    <script>
+        function calcRectArea(aWidth, aHeight){
+            let area = aWidth * aHeight;
+            return area;
+        }
+        function doCalc(){
+            let newWidth = document.getElementById("width").value;
+            let newHeight = document.getElementById("height").value;
+            let newArea = calcRectArea(newWidth, newHeight);
+            document.getElementById("areaCalc").innerHTML +="the area of the rectangle "+ newWidth + " x " + newHeight + " is " + newArea + "<br>";
+        }
+    </script>
+</body>
+</html>
